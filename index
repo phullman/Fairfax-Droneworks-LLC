@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fairfax Droneworks LLC — Drone Aerial Photography & Videography Fairfax, VA</title>
+
+  <style>
+    :root{
+      --nav-height: 72px;
+      --accent:#0b2340; /* deep navy */
+      --accent-2:#23295a; /* secondary navy */
+      --muted:#666;
+      --max-width:1100px;
+      --ease: cubic-bezier(.2,.9,.2,1);
+    }
+    html,body { height:100%; margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:#111; line-height:1.45; }
+    a { color:inherit; text-decoration:none; }
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- TOP NAV ---------- */
+    header {
+      position: fixed;
+      top:0; left:0; right:0;
+      height: var(--nav-height);
+      background: rgba(255,255,255,0.95);
+      display:flex;
+      align-items:center;
+      box-shadow: 0 6px 20px rgba(10,10,20,0.06);
+      z-index: 60;
+      backdrop-filter: blur(4px);
+    }
+    .nav-inner { width:100%; max-width:var(--max-width); margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:0 20px; }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .brand img { height:44px; width:auto; display:block; }
+    .brand .title { font-weight:700; color:var(--accent); letter-spacing:0.02em; font-size:14px; }
+    nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; align-items:center; }
+    nav a { padding:10px 8px; font-size:14px; color:#111; border-radius:6px; transition: background 180ms var(--ease); }
+    nav a:hover, nav a.active { background: rgba(11,35,64,0.06); color:var(--accent); }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      margin-top: var(--nav-height);
+      position:relative;
+      height: calc(100vh - var(--nav-height));
+      min-height:520px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+    .hero .backdrop {
+      position:absolute; inset:0; z-index:0; background:#000;
+      background-image: url('hero-backdrop.jpg');
+      background-size: cover; background-position:center center;
+      filter: saturate(0.95) contrast(1.02);
+      transform-origin:center;
+    }
+    .hero::after { /* subtle vignette */
+      content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.12)); z-index:1;
+    }
+    .hero .content {
+      position:relative; z-index:2; color:white; text-align:center; padding: 0 20px; max-width:960px;
+    }
+    .hero h1 { font-size: clamp(28px, 4.2vw, 46px); margin:0 0 10px; letter-spacing:0.01em; font-weight:700; text-transform:uppercase; }
+    .hero p { margin:0 0 22px; font-size:clamp(14px,1.3vw,18px); opacity:0.95; font-weight:500; }
+    .hero .cta-row { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+    .btn {
+      display:inline-block; background:var(--accent); color:#fff; padding: 12px 18px; border-radius:8px; font-weight:600; cursor:pointer;
+      transition: transform 160ms var(--ease), box-shadow 160ms var(--ease);
+    }
+    .btn.secondary { background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.18); }
+
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(11,35,64,0.14); }
+
+    /* ---------- SECTIONS ---------- */
+    section { padding:72px 0; background: #fff; }
+    .section-heading { margin-bottom:18px; font-size:22px; color:var(--accent); display:flex; align-items:center; gap:10px; }
+    .grid { display:grid; gap:20px; grid-template-columns: repeat(2, 1fr); }
+    .services-list { list-style: none; padding:0; margin:0; }
+    .services-list li { padding:10px 0; border-bottom:1px solid #f1f1f1; font-weight:500; color:#222; }
+
+    .process .step { display:flex; gap:16px; align-items:flex-start; padding:12px 0; }
+    .step .num { background:var(--accent-2); color:white; height:44px; width:44px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:700; }
+
+    /* ---------- VIDEO SECTION (portfolio replacement) ---------- */
+    .video-wrap { max-width:1200px; margin:0 auto; display:flex; justify-content:center; align-items:center; }
+    .video-card { width:100%; background:#000; border-radius:8px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.12); }
+    .video-card iframe, .video-card video { width:100%; height:560px; display:block; border:0; }
+
+    /* ---------- FAQ ---------- */
+    .faq p { margin-bottom:12px; color:var(--muted); }
+
+    /* ---------- CONTACT ---------- */
+    .contact-form { max-width:760px; margin:0 auto; background:#fff; padding:22px; border-radius:10px; box-shadow:0 12px 30px rgba(10,10,20,0.06);}
+    .field { margin-bottom:12px; display:flex; flex-direction:column; }
+    .field label { font-size:13px; color:#222; margin-bottom:6px; font-weight:600; }
+    .field input, .field textarea { padding:10px 12px; border-radius:8px; border:1px solid #e6e6e6; font-size:15px; }
+    .field textarea { min-height:120px; resize:vertical; }
+
+    footer { padding:40px 20px; background:#f7f7fb; text-align:center; color:#444; }
+
+    /* ---------- small screens ---------- */
+    @media (max-width:900px) {
+      .grid { grid-template-columns: 1fr; }
+      nav ul { display:none; }
+      header { padding:0 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAV -->
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <img src="logo-left.png" alt="Fairfax Droneworks Logo" />
+        <div>
+          <div class="title">FAIRFAX DRONEWORKS LLC</div>
+          <div style="font-size:12px;color:var(--muted);">FAA Part 107 | Real Estate Videography</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#services" class="nav-link">Drone Services</a></li>
+          <li><a href="#who" class="nav-link">Who It's For</a></li>
+          <li><a href="#process" class="nav-link">Getting Started</a></li>
+          <li><a href="#video" class="nav-link">Example Video</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="home">
+    <section class="hero" id="hero">
+      <div class="backdrop" aria-hidden="true"></div>
+
+      <div class="content container">
+        <h1>Drone Aerial Photography & Videography Fairfax VA</h1>
+        <p>Fairfax Droneworks LLC produces high-quality real-estate and marketing drone videos for agents, developers, and local businesses across Northern Virginia.</p>
+
+        <div class="cta-row">
+          <button class="btn" id="openSchedule">Schedule a Conversation</button>
+          <a class="btn secondary" href="#contact">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="container">
+      <div class="section-heading">Drone Services</div>
+      <div class="grid">
+        <div>
+          <p style="margin-top:0; color:var(--muted);">Fairfax Droneworks offers FAA-certified aerial services using high-end drone cameras to capture cinematic real-estate walkthroughs and marketing footage.</p>
+          <ul class="services-list">
+            <li>Aerial real-estate walkthroughs & property showcase videos</li>
+            <li>Residential & commercial exterior overviews</li>
+            <li>Neighborhood/context aerial footage</li>
+            <li>Construction progress & site monitoring filming</li>
+            <li>Marketing reels for developments, hotels, and landscaping</li>
+          </ul>
+        </div>
+
+        <div>
+          <img src="hero-backdrop.jpg" alt="Example aerial" style="width:100%; border-radius:8px; box-shadow:0 10px 30px rgba(10,10,20,0.06);" />
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO -->
+    <section id="who" style="background:#fafafa;">
+      <div class="container">
+        <div class="section-heading">Who is drone photography and videography for?</div>
+        <p style="color:var(--muted)">Any business or seller who needs high-quality aerial imagery to elevate their marketing. Typical clients include realtors, developers, property managers, golf courses, hotels, landscapers, and construction companies.</p>
+        <p><a class="btn" href="#contact">Get a Quote</a></p>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process">
+      <div class="container">
+        <div class="section-heading">Getting Started With Fairfax Droneworks</div>
+
+        <div class="process">
+          <div class="step"><div class="num">01</div><div><strong>Contact Us</strong><p style="margin:6px 0 0;color:var(--muted)">Fill out the contact form below or click 'Schedule a Conversation' and tell us about your property.</p></div></div>
+
+          <div class="step"><div class="num">02</div><div><strong>Discovery Call</strong><p style="margin:6px 0 0;color:var(--muted)">We’ll schedule a brief call to define scope, timing, and the visual plan.</p></div></div>
+
+          <div class="step"><div class="num">03</div><div><strong>Customized Proposal</strong><p style="margin:6px 0 0;color:var(--muted)">Receive a tailored quote based on your project needs within 48 business hours after the call.</p></div></div>
+
+          <div class="step"><div class="num">04</div><div><strong>Schedule the Drone Session</strong><p style="margin:6px 0 0;color:var(--muted)">We coordinate a day/time and handle airspace checks and permits if needed.</p></div></div>
+
+          <div class="step"><div class="num">05</div><div><strong>Receive Your Footage</strong><p style="margin:6px 0 0;color:var(--muted)">You’ll receive edited deliverables (usually within one week of the drone session).</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO (portfolio replacement) -->
+    <section id="video">
+      <div class="container">
+        <div class="section-heading">Example Video</div>
+        <div class="video-wrap">
+          <div class="video-card">
+            <!-- YouTube embed set to autoplay, muted, loop. Many browsers require mute for autoplay. -->
+            <iframe src="https://www.youtube.com/embed/YEWRByO421k?autoplay=1&mute=1&controls=1&rel=0&loop=1&playlist=YEWRByO421k"
+              title="Fairfax Droneworks example video" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+        <p style="text-align:center; margin-top:10px; color:var(--muted); font-size:14px;">This is an example of a full project completed by Fairfax Droneworks LLC.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="background:#fafafa;">
+      <div class="container">
+        <div class="section-heading">Frequently Asked Questions</div>
+
+        <div class="faq">
+          <p><strong>Do you offer ongoing services?</strong><br />
+          Yes — for businesses that need a steady stream of aerial content we offer retainer options that reduce cost over time.</p>
+
+          <p><strong>Am I a good candidate for drone footage?</strong><br />
+          Many industries benefit — realtors, developers, hotels, landscapers, construction firms, and property managers often gain the most value.</p>
+
+          <p><strong>How much do your drone services cost?</strong><br />
+          Pricing depends on scope — the size of the property, the length and style of video you want, and travel needs. We’ll provide a custom quote after a discovery call.</p>
+
+          <p><strong>How long until I get my drone footage?</strong><br />
+          Deliverables are typically ready within one week after the drone session, depending on editing scope and current schedule.</p>
+
+          <p><strong>Do you travel outside of Central and Northern Virginia?</strong><br />
+          Yes — if our schedule allows, we’re happy to travel for clients in surrounding areas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">Schedule a Conversation</div>
+
+        <div class="contact-form">
+          <!-- Option A - Formspree (Simple) -->
+          <!-- To use Formspree: register at Formspree.io, create a form, then replace action URL below with your Formspree endpoint.
+               If you prefer EmailJS (direct SMTP-like from client) see comments in the script below. -->
+          <form id="contactForm" method="POST" action="https://calendly.com/fairfaxdroneworks/consultation">
+            <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" required></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="_replyto" type="email" required></div>
+            <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="text"></div>
+            <div class="field"><label for="message">Project details / message</label><textarea id="message" name="message" required></textarea></div>
+
+            <!-- honeypot (spam) -->
+            <input type="text" name="_gotcha" style="display:none" />
+
+            <div style="display:flex; gap:12px; align-items:center;">
+              <button class="btn" type="submit">Send Message</button>
+              <div style="color:var(--muted); font-size:13px;">or <a href="mailto:FairfaxDroneworks@gmail.com">email us directly</a></div>
+            </div>
+
+            <!-- If you use Formspree they will forward to your email automatically when configured -->
+          </form>
+
+          <div id="formStatus" style="margin-top:12px;color:green"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div style="display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;">
+          <div><strong>Fairfax Droneworks LLC</strong></div>
+          <div style="color:var(--muted)">FAA Part 107 Certified • Fairfax, VA</div>
+          <div style="color:var(--muted)">Email: FairfaxDroneworks@gmail.com • Phone: 571-294-4232</div>
+        </div>
+        <div style="margin-top:12px;color:#999;font-size:13px;">© <span id="year"></span> Fairfax Droneworks LLC</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Smooth scrolling + active nav
+    document.querySelectorAll('a.nav-link').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){
+          const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 72;
+          const rect = el.getBoundingClientRect();
+          const top = window.scrollY + rect.top - (offset - 8);
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // set current year
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // "Schedule a Conversation" button -> scroll to contact
+    document.getElementById('openSchedule').addEventListener('click', function(){
+      document.querySelector('a[href="#contact"]')?.click();
+      // small focus helper
+      setTimeout(()=> document.getElementById('name')?.focus(), 700);
+    });
+
+    // Contact form submission helper (progress + optional EmailJS fallback)
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+
+    // If you use Formspree, the form's action will POST to Formspree and they will forward to your email.
+    // To have submissions go to FairfaxDroneworks@gmail.com:
+    // 1) Sign up at https://formspree.io, create a form, verify your email and copy your endpoint URL into the form action attribute above.
+    // 2) Optionally configure autoresponders from Formspree dashboard.
+    //
+    // Alternative: use EmailJS (client-side). If you prefer EmailJS, comment out the form action above and use the EmailJS code below.
+    // EMAILJS QUICK SETUP (if you choose EmailJS):
+    //  - Create an account at https://www.emailjs.com/
+    //  - Create an Email Service (eg Gmail) and an Email Template.
+    //  - Copy your userID, serviceID and templateID into the placeholders below and uncomment the emailjs send block.
+    //
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      status.style.color = 'black';
+      status.textContent = 'Sending...';
+
+      // If using Formspree (default), submit via fetch so we can display a message without full page reload.
+      const action = form.getAttribute('action');
+      if(action && action.includes('formspree.io')){
+        const formData = new FormData(form);
+        try {
+          const res = await fetch(action, { method: 'POST', body: formData, headers: { 'Accept':'application/json' }});
+          if(res.ok){
+            status.style.color = 'green';
+            status.textContent = 'Thanks — your message was sent. We will contact you shortly.';
+            form.reset();
+          } else {
+            const json = await res.json();
+            status.style.color = 'crimson';
+            status.textContent = json?.error || 'There was an issue sending the message.';
+          }
+        } catch(err){
+          console.error(err);
+          status.style.color = 'crimson';
+          status.textContent = 'Network error — please try emailing FairfaxDroneworks@gmail.com directly.';
+        }
+        return;
+      }
+
+      // If you want to use EmailJS instead, follow directions below and uncomment the code:
+      /*
+      // EmailJS example (UNCOMMENT and fill in your IDs)
+      const serviceID = 'YOUR_EMAILJS_SERVICE_ID';
+      const templateID = 'YOUR_EMAILJS_TEMPLATE_ID';
+      const userID = 'YOUR_EMAILJS_USER_ID';
+
+      // EmailJS uses emailjs.send(serviceID, templateID, templateParams, userID)
+      const templateParams = {
+        name: form.name.value,
+        email: form.email.value,
+        phone: form.phone.value,
+        message: form.message.value,
+        to_email: 'FairfaxDroneworks@gmail.com'
+      };
+
+      emailjs.init(userID);
+      emailjs.send(serviceID, templateID, templateParams)
+        .then(() => {
+          status.style.color = 'green';
+          status.textContent = 'Thanks — your message was sent.';
+          form.reset();
+        }, (err) => {
+          console.error(err);
+          status.style.color = 'crimson';
+          status.textContent = 'Failed to send — please email FairfaxDroneworks@gmail.com.';
+        });
+      */
+
+      // Fallback: mailto (if no backend). This triggers the user's mail app (less ideal).
+      //const mailto = `mailto:FairfaxDroneworks@gmail.com?subject=${encodeURIComponent('Website contact from '+form.name.value)}&body=${encodeURIComponent(form.message.value + '\n\nPhone: '+form.phone.value)}`;
+      //window.location.href = mailto;
+    });
+  </script>
+
+  <!-- OPTIONAL: include EmailJS library if you choose to use it (uncomment above code too) -->
+  <!-- <script src="https://cdn.emailjs.com/sdk/3.6.2/email.min.js"></script> -->
+
+</body>
+</html>
